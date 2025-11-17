@@ -1,0 +1,117 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
+import BlogCard from '../../components/BlogCard.astro';
+
+const allPosts = await getCollection('blog');
+const sortedPosts = allPosts.sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+
+// Get unique tags
+const allTags = [...new Set(allPosts.flatMap(post => post.data.tags || []))];
+---
+
+<MainLayout 
+  title="Blog - TechBlog" 
+  description="Browse all articles about web development, performance, and modern JavaScript frameworks."
+>
+  <div class="blog-header">
+    <h1>All Articles</h1>
+    <p class="subtitle">
+      Explore our collection of {sortedPosts.length} articles on web development and technology
+    </p>
+  </div>
+
+  {allTags.length > 0 && (
+    <div class="tags-section">
+      <h2 class="tags-title">Browse by Topic</h2>
+      <div class="tags-list">
+        {allTags.map((tag) => (
+          <span class="tag-badge">{tag}</span>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <div class="blog-grid">
+    {sortedPosts.map((post) => (
+      <BlogCard post={post} />
+    ))}
+  </div>
+</MainLayout>
+
+<style>
+  .blog-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 2px solid var(--color-border);
+  }
+
+  .blog-header h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+  }
+
+  .tags-section {
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background-color: var(--color-surface);
+    border-radius: 0.75rem;
+  }
+
+  .tags-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text);
+  }
+
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  .tag-badge {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid var(--color-border);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .tag-badge:hover {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--spacing-lg);
+  }
+
+  @media (max-width: 768px) {
+    .blog-header h1 {
+      font-size: 2rem;
+    }
+
+    .blog-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

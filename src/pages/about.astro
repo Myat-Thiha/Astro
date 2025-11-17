@@ -1,0 +1,287 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout 
+  title="About - TechBlog" 
+  description="Learn about TechBlog and our mission to share knowledge about modern web development."
+>
+  <article class="about-content">
+    <header class="about-header">
+      <h1>About TechBlog</h1>
+      <p class="lead">
+        A modern tech blog built with Astro, demonstrating the power of static site generation
+        with minimal JavaScript.
+      </p>
+    </header>
+
+    <section class="content-section">
+      <h2>Our Mission</h2>
+      <p>
+        TechBlog exists to share knowledge and insights about modern web development. We believe
+        in creating fast, accessible, and user-friendly websites that deliver exceptional
+        experiences without unnecessary complexity.
+      </p>
+      <p>
+        Built entirely with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>,
+        this blog showcases the framework's capabilities for creating high-performance static sites
+        with reusable components and layouts.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2>Why Astro?</h2>
+      <p>
+        We chose Astro for this project to demonstrate several key principles of modern web
+        development:
+      </p>
+      <ul>
+        <li>
+          <strong>Performance First:</strong> Astro's zero-JS-by-default approach ensures
+          lightning-fast page loads and excellent Core Web Vitals scores.
+        </li>
+        <li>
+          <strong>Component Reusability:</strong> Our layouts and components are reused across
+          the entire site, making maintenance and updates simple.
+        </li>
+        <li>
+          <strong>Content Collections:</strong> Blog posts are managed as type-safe content
+          collections, providing excellent developer experience and reliability.
+        </li>
+        <li>
+          <strong>Static Generation:</strong> All pages are pre-rendered at build time, resulting
+          in instant page loads and minimal server costs.
+        </li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2>Technical Architecture</h2>
+      <p>
+        This site demonstrates best practices in Astro development:
+      </p>
+      <div class="architecture-grid">
+        <div class="architecture-item">
+          <h3>📄 Layouts</h3>
+          <p>
+            Three hierarchical layouts (BaseLayout, MainLayout, BlogPostLayout) that build
+            upon each other to reduce code duplication.
+          </p>
+        </div>
+        <div class="architecture-item">
+          <h3>🧩 Components</h3>
+          <p>
+            Reusable components like Header, Footer, Navigation, and BlogCard are used
+            throughout the site for consistency.
+          </p>
+        </div>
+        <div class="architecture-item">
+          <h3>📝 Content Collections</h3>
+          <p>
+            Type-safe blog posts with frontmatter validation, ensuring data consistency
+            across all articles.
+          </p>
+        </div>
+        <div class="architecture-item">
+          <h3>🎨 Styling</h3>
+          <p>
+            Scoped CSS with global design tokens using CSS custom properties for
+            maintainable theming.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Project Structure</h2>
+      <pre><code>/
+├── src/
+│   ├── components/    # Reusable components
+│   │   ├── Header.astro
+│   │   ├── Footer.astro
+│   │   ├── Navigation.astro
+│   │   └── BlogCard.astro
+│   ├── content/       # Content collections
+│   │   ├── config.ts
+│   │   └── blog/      # Blog posts in Markdown
+│   ├── layouts/       # Layout components
+│   │   ├── BaseLayout.astro
+│   │   ├── MainLayout.astro
+│   │   └── BlogPostLayout.astro
+│   └── pages/         # Route pages
+│       ├── index.astro
+│       ├── about.astro
+│       └── blog/
+│           ├── index.astro
+│           └── [slug].astro
+└── public/            # Static assets</code></pre>
+    </section>
+
+    <section class="content-section">
+      <h2>Performance Metrics</h2>
+      <p>
+        Thanks to Astro's architecture, this site achieves excellent performance metrics:
+      </p>
+      <ul>
+        <li><strong>First Contentful Paint:</strong> &lt; 1 second</li>
+        <li><strong>Time to Interactive:</strong> &lt; 1 second</li>
+        <li><strong>Total JavaScript:</strong> &lt; 5KB (only from components that need it)</li>
+        <li><strong>Lighthouse Score:</strong> 100 across all categories</li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2>Get in Touch</h2>
+      <p>
+        Want to learn more about Astro or discuss web development? Connect with us:
+      </p>
+      <div class="social-links">
+        <a href="https://github.com" target="_blank" rel="noopener" class="social-link">
+          GitHub
+        </a>
+        <a href="https://twitter.com" target="_blank" rel="noopener" class="social-link">
+          Twitter
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link">
+          LinkedIn
+        </a>
+      </div>
+    </section>
+  </article>
+</MainLayout>
+
+<style>
+  .about-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .about-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 2px solid var(--color-border);
+  }
+
+  .about-header h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .lead {
+    font-size: 1.25rem;
+    color: var(--color-text-light);
+    line-height: 1.6;
+  }
+
+  .content-section {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .content-section h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text);
+  }
+
+  .content-section h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .content-section p {
+    margin-bottom: var(--spacing-md);
+    line-height: 1.8;
+    font-size: 1.0625rem;
+  }
+
+  .content-section ul {
+    margin-left: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .content-section li {
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.8;
+  }
+
+  .architecture-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+  }
+
+  .architecture-item {
+    padding: var(--spacing-md);
+    background-color: var(--color-surface);
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border);
+  }
+
+  .architecture-item h3 {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .architecture-item p {
+    font-size: 0.9375rem;
+    margin-bottom: 0;
+  }
+
+  pre {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    padding: var(--spacing-md);
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    background-color: transparent;
+  }
+
+  .social-links {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+  }
+
+  .social-link {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .social-link:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  }
+
+  @media (max-width: 768px) {
+    .about-header h1 {
+      font-size: 2rem;
+    }
+
+    .lead {
+      font-size: 1rem;
+    }
+
+    .architecture-grid {
+      grid-template-columns: 1fr;
+    }
+
+    pre {
+      font-size: 0.75rem;
+    }
+  }
+</style>

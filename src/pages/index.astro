@@ -1,0 +1,238 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
+import BlogCard from '../components/BlogCard.astro';
+
+// Get all blog posts and sort by date
+const allPosts = await getCollection('blog');
+const sortedPosts = allPosts.sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+
+// Get latest 3 posts for featured section
+const featuredPosts = sortedPosts.slice(0, 3);
+---
+
+<MainLayout 
+  title="TechBlog - Modern Web Development Insights" 
+  description="Explore in-depth articles about web development, performance, and modern JavaScript frameworks."
+>
+  <div class="hero">
+    <h1 class="hero-title">
+      Welcome to <span class="gradient-text">TechBlog</span>
+    </h1>
+    <p class="hero-description">
+      Explore in-depth articles about modern web development, performance optimization,
+      and cutting-edge JavaScript frameworks. Built with Astro for blazing-fast performance.
+    </p>
+    <div class="hero-cta">
+      <a href="/blog" class="btn btn-primary">Explore Articles</a>
+      <a href="/about" class="btn btn-secondary">About Us</a>
+    </div>
+  </div>
+
+  <section class="featured-section">
+    <div class="section-header">
+      <h2>Featured Articles</h2>
+      <p>Our latest insights on web development and technology</p>
+    </div>
+    <div class="blog-grid">
+      {featuredPosts.map((post) => (
+        <BlogCard post={post} />
+      ))}
+    </div>
+    <div class="view-all">
+      <a href="/blog" class="link-arrow">
+        View all articles →
+      </a>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="section-header">
+      <h2>Why This Blog?</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Lightning Fast</h3>
+        <p>Built with Astro for optimal performance and minimal JavaScript</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>In-Depth Content</h3>
+        <p>Comprehensive tutorials and guides for modern web development</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Best Practices</h3>
+        <p>Learn industry standards and proven patterns for scalable applications</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3>Modern Stack</h3>
+        <p>Stay updated with the latest tools and technologies in web development</p>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .hero {
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-description {
+    font-size: 1.25rem;
+    color: var(--color-text-light);
+    max-width: 700px;
+    margin: 0 auto var(--spacing-lg);
+    line-height: 1.6;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 0.875rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-primary);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .featured-section,
+  .features {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .section-header p {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .view-all {
+    text-align: center;
+  }
+
+  .link-arrow {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    transition: gap 0.2s;
+  }
+
+  .link-arrow:hover {
+    color: var(--color-primary-dark);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+  }
+
+  .feature-card {
+    padding: var(--spacing-lg);
+    background-color: var(--color-surface);
+    border-radius: 0.75rem;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .feature-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .feature-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .feature-card p {
+    color: var(--color-text-light);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 2rem;
+    }
+
+    .hero-description {
+      font-size: 1rem;
+    }
+
+    .blog-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

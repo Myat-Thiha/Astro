@@ -1,0 +1,64 @@
+---
+import Navigation from './Navigation.astro';
+---
+
+<header class="header">
+  <div class="container">
+    <div class="logo">
+      <a href="/">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">TechBlog</span>
+      </a>
+    </div>
+    <Navigation />
+  </div>
+</header>
+
+<style>
+  .header {
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--spacing-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo a {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    font-size: 1.75rem;
+  }
+
+  .logo a:hover {
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 768px) {
+    .logo a {
+      font-size: 1.25rem;
+    }
+    
+    .logo-icon {
+      font-size: 1.5rem;
+    }
+  }
+</style>
